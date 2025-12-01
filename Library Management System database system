@@ -1,0 +1,70 @@
+//Library Management System database system 
+//Tables(Stdents,Staff,books,borrowing)
+
+CREATE DATABASE LibraryManagement;
+USE LibraryManagement;
+
+-- Students Table
+CREATE TABLE Students(
+ StudentID INT PRIMARY KEY,
+ Name VARCHAR(100) NOT NULL,
+ Department VARCHAR(30) NOT NULL,
+ Email VARCHAR(100) NOT NULL UNIQUE,
+ PhoneNumber VARCHAR(15) NOT NULL
+);
+
+-- Staff Table
+CREATE TABLE Staff(
+ StaffID INT PRIMARY KEY,
+ Name VARCHAR(100) NOT NULL,
+ Position VARCHAR(50) NOT NULL,
+ PhoneNumber VARCHAR(15) NOT NULL
+);
+
+-- Books Table
+CREATE TABLE Books(
+ ISBN VARCHAR(100) PRIMARY KEY,
+ Title VARCHAR(100) NOT NULL,
+ Author VARCHAR(50) NOT NULL,
+ CopiesAvailable INT NOT NULL CHECK (CopiesAvailable >= 0)
+);
+
+-- Borrowing Table
+CREATE TABLE Borrowing(
+ BorrowingID INT PRIMARY KEY,
+ StudentID INT NOT NULL,
+ ISBN VARCHAR(100) NOT NULL,
+ BorrowDate DATE NOT NULL,
+ DueDate DATE,
+ ReturnDate DATE,
+ FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+ FOREIGN KEY (ISBN) REFERENCES Books(ISBN)
+);
+
+-- Insert Students
+INSERT INTO Students VALUES
+(1,'A','CSE','a@example.com','+919876543210'),
+(2,'B','ECE','b@example.com','+919812345678'),
+(3,'C','ME','c@example.com','+919800112233');
+
+-- Insert Staff
+INSERT INTO Staff VALUES
+(1,'Sunita','Librarian','+919900112233'),
+(2,'Ram','Assistant','+919911223344');
+
+-- Insert Book Records
+INSERT INTO Books VALUES
+('978-0131103627','C Programming Language','Kernighan & Ritchie',3),
+('978-0262033848','Introduction to Algorithms','Cormen et al.',2),
+('978-0132350884','Clean Code','Robert C. Martin',1);
+
+-- Insert Borrow Records
+INSERT INTO Borrowing VALUES
+(1,1,'978-0131103627','2025-10-01','2025-10-15',NULL),
+(2,2,'978-0262033848','2025-10-05','2025-10-19','2025-10-18');
+
+-- Display All Data
+SELECT * FROM Students;
+SELECT * FROM Staff;
+SELECT * FROM Books;
+SELECT * FROM Borrowing;
