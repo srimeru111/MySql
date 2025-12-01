@@ -1,0 +1,93 @@
+// Online Food Delivery System
+
+CREATE DATABASE OnlineFoodDelivery;
+USE OnlineFoodDelivery;
+
+-- Customers Table
+CREATE TABLE Customers(
+ CustomerID INT PRIMARY KEY,
+ Name VARCHAR(100) NOT NULL,
+ Phone VARCHAR(15), -- corrected phone number length
+ Email VARCHAR(100),
+ Address VARCHAR(100)
+);
+
+-- Restaurants Table
+CREATE TABLE Restaurants(
+ RestaurantID VARCHAR(20) PRIMARY KEY,
+ Name VARCHAR(100) NOT NULL,
+ Location VARCHAR(100),
+ Cuisine VARCHAR(100)
+);
+
+-- Menu Items Table
+CREATE TABLE MenuItems(
+ ItemID VARCHAR(20) PRIMARY KEY,
+ RestaurantID VARCHAR(20),
+ ItemName VARCHAR(100),
+ Price DECIMAL(10,2),
+ FOREIGN KEY (RestaurantID) REFERENCES Restaurants(RestaurantID)
+);
+
+-- Orders Table
+CREATE TABLE Orders(
+ OrderID VARCHAR(20) PRIMARY KEY,
+ CustomerID INT,
+ ItemID VARCHAR(20),
+ Quantity INT,
+ OrderDate DATE,
+ Status VARCHAR(20),
+ FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID),
+ FOREIGN KEY (ItemID) REFERENCES MenuItems(ItemID)
+);
+
+-- Insert Customers
+INSERT INTO Customers VALUES
+(1,'A','+919900000001','A@example.com','MG Road'),
+(2,'B','+919900000002','B@example.com','Beach Road'),
+(3,'C','+919900000003','C@example.com','Station Road');
+
+-- Insert Restaurants
+INSERT INTO Restaurants VALUES
+('R001','Spicy House','Downtown','Indian'),
+('R002','Sushi World','Uptown','Japanese');
+
+-- Insert MenuItems
+INSERT INTO MenuItems VALUES
+('I001','R001','Butter Chicken',180.00),
+('I002','R001','Paneer Tikka',140.00),
+('I003','R002','Salmon Sushi',420.00),
+('I004','R002','Miso Soup',120.00);
+
+-- Insert Orders
+INSERT INTO Orders VALUES
+('O001',1,'I002',1,'2025-11-01','Placed'),
+('O002',2,'I001',2,'2025-11-02','Delivered'),
+('O003',2,'I001',3,'2025-11-03','Canceled'),
+('O004',2,'I003',1,'2025-11-04','Placed');
+
+-- Safe Update OFF to allow DELETE without key
+SET SQL_SAFE_UPDATES = 0;
+
+-- Update operations
+UPDATE Customers SET Phone = '+9125836553' WHERE CustomerID = 1;
+UPDATE MenuItems SET Price = Price + Price * 0.1 WHERE ItemID = 'I004';
+UPDATE Orders SET Status = 'Delivered' WHERE OrderID = 'O001';
+
+-- Delete customers without orders
+DELETE c
+FROM Customers c
+LEFT JOIN Orders o ON c.CustomerID = o.CustomerID
+WHERE o.CustomerID IS NULL;
+
+-- Delete canceled orders
+DELETE FROM Orders WHERE Status = 'Canceled';
+
+-- Enable Safe Update back
+SET SQL_SAFE_UPDATES = 1;
+
+-- Output
+SELECT * FROM Customers;
+SELECT * FROM Restaurants;
+SELECT * FROM MenuItems;
+SELECT * FROM Orders;
